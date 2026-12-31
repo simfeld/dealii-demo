@@ -24,26 +24,17 @@ writing files. Some defaults differ, mostly to keep the pages quick.
 
 ## Credits
 
-This site is a thin layer on top of other people's work.
+- [deal.II](https://dealii.org) by [the deal.II authors](https://dealii.org/authors.html): the finite element
+  library, and the tutorials the examples come from. If you publish results obtained with it, please
+  [cite it](https://dealii.org/publications.html).
+- [vtk.js](https://kitware.github.io/vtk-js/) by Kitware: drawing the solutions.
+- [Emscripten](https://emscripten.org): compiling C++ to WebAssembly.
 
-| Project | Used for | Licence |
-|---|---|---|
-| [deal.II](https://dealii.org) by [the deal.II authors](https://dealii.org/authors.html) | The finite element library, and the tutorials the examples come from | Library: Apache-2.0 with LLVM exception, or LGPL-2.1-or-later. Tutorials: LGPL-2.1-or-later |
-| [vtk.js](https://kitware.github.io/vtk-js/) by Kitware | Drawing the solutions | BSD-3-Clause |
-| [Emscripten](https://emscripten.org) | Compiling C++ to WebAssembly | MIT or NCSA |
-| [LLVM](https://llvm.org) (libc++, libc++abi, libunwind, compiler-rt) and [musl](https://musl.libc.org) | The compiler, and the C and C++ standard libraries inside the solver | Apache-2.0 with LLVM exception; MIT |
-| [Kokkos](https://kokkos.org) | Used by deal.II | Apache-2.0 with LLVM exception |
-| [Boost](https://www.boost.org) | Used by deal.II | BSL-1.0 |
-| [D3](https://d3js.org) (array, color, format, interpolate, scale), [glMatrix](https://glmatrix.net), [fast-deep-equal](https://github.com/epoberezkin/fast-deep-equal), [seedrandom](https://github.com/davidbau/seedrandom), [SparkMD5](https://github.com/satazor/js-spark-md5) | Used by vtk.js | ISC; MIT |
-| [esbuild](https://esbuild.github.io) | Bundling the JavaScript | MIT |
-| [Matplotlib](https://matplotlib.org) | The "plasma" colour map, by Nathaniel J. Smith and Stéfan van der Walt | CC0 |
+Thanks also to [femjs](https://github.com/brcolow/femjs) by brcolow, an earlier Emscripten build of deal.II that
+showed how to get Kokkos to compile.
 
-[femjs](https://github.com/brcolow/femjs) by brcolow compiled deal.II with Emscripten earlier, and showed that
-Kokkos needs `KOKKOS_IMPL_32BIT`. No code was taken from it.
-
-The full licence texts of everything inside the published files are in
-[`site/THIRD-PARTY-LICENSES.txt`](site/THIRD-PARTY-LICENSES.txt). If you publish results obtained with deal.II,
-please [cite it](https://dealii.org/publications.html).
+These projects bring in others. The licences of everything inside the published files are in
+[`site/THIRD-PARTY-LICENSES.txt`](site/THIRD-PARTY-LICENSES.txt).
 
 ## Run it locally
 
