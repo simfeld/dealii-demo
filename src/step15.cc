@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 // Copyright (C) 2012 - 2024 by the deal.II authors
 // Original author: Sven Wetterauer
-// Modified in 2026 for deal.II in the browser
+// Modified in 2026 for dealii-demo
 //
 // The minimal surface equation and Newton's method, adapted from
 // examples/step-15/step-15.cc of deal.II.

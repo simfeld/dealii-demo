@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 // Copyright (C) 2000 - 2024 by the deal.II authors
-// Modified in 2026 for deal.II in the browser
+// Modified in 2026 for dealii-demo
 //
 // Adaptive mesh refinement, adapted from examples/step-6/step-6.cc of deal.II.
 

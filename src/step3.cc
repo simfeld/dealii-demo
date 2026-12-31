@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 // Copyright (C) 1999 - 2024 by the deal.II authors
-// Modified in 2026 for deal.II in the browser
+// Modified in 2026 for dealii-demo
 //
 // Poisson's equation, adapted from examples/step-3/step-3.cc of deal.II.
 

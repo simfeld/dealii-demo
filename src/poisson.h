@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 // Copyright (C) 1999 - 2024 by the deal.II authors
-// Modified in 2026 for deal.II in the browser
+// Modified in 2026 for dealii-demo
 //
 // Used by step-3 and step-6.
 #pragma once

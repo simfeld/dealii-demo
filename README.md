@@ -1,4 +1,4 @@
-# deal.II in the browser
+# dealii-demo
 
 Seven small finite element programs that run in your browser: **https://simfeld.github.io/dealii-demo/**
 
@@ -62,8 +62,8 @@ To add a tutorial: write `src/stepN.cc` with a class that returns one `Frame` at
 factory in `src/common.h`, add it to `src/main.cc` and `src/CMakeLists.txt`, and describe its page in
 `src/pages.mjs`.
 
-Every push to `main` publishes `site/` to GitHub Pages. The build itself does not run there, so commit the
-rebuilt files.
+Every push to `main` publishes `site/` to GitHub Pages. The build itself does not run there, so `main`
+must contain the rebuilt files. In pull requests, leave them out: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 // Copyright (C) 2006 - 2024 by the deal.II authors
 // Original author: Wolfgang Bangerth
-// Modified in 2026 for deal.II in the browser
+// Modified in 2026 for dealii-demo
 //
 // The wave equation, adapted from examples/step-23/step-23.cc of deal.II.
 

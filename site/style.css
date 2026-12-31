@@ -15,7 +15,7 @@ a { color:var(--accent); }
 
 nav { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:16px; }
 nav [aria-current] { color:var(--ink); text-decoration:none; font-weight:600; }
-h1 { font-size:1.4rem; line-height:1.2; margin:0 0 8px; }
+h1 { font-size:1.2rem; line-height:1.2; margin:0 0 8px; }
 h2 { font-size:1rem; line-height:1.3; margin:0 0 12px; }
 p { margin:0 0 8px; }
 .group { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); }
@@ -72,3 +72,10 @@ dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
   #panel { border-right:0; border-top:1px solid var(--line); }
   #bar { height:22vh; }
 }
+
+/* Site name, above the links to the examples */
+header { margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+header p { margin:0; }
+.site { font-size:1.5rem; font-weight:700; line-height:1.3; }
+.site a { color:inherit; text-decoration:none; }
+.site a:hover { text-decoration:underline; }

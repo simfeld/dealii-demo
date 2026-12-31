@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 // Copyright (C) 2000 - 2025 by the deal.II authors
-// Modified in 2026 for deal.II in the browser
+// Modified in 2026 for dealii-demo
 //
 // Linear elasticity, adapted from examples/step-8/step-8.cc of deal.II.
 

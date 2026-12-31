@@ -72,13 +72,17 @@ for (const p of pages) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${p.title} – deal.II in the browser</title>
+<title>${p.title} – dealii-demo</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css?v=${version}">
 </head>
 <body ${Object.entries(data).map(([k, v]) => `data-${k}="${v}"`).join(' ')}>
 <main class="app" id="app">
 <div id="panel">
+  <header>
+    <p class="site"><a href="index.html">dealii-demo</a></p>
+    <p class="note">FEM in your browser</p>
+  </header>
   <nav aria-label="Examples">
 ${nav}
   </nav>
@@ -98,7 +102,7 @@ ${p.kind === 'height' ? toggle('raised', '3D view') : ''}${toggle('mesh', 'Mesh'
     </div>
     <p id="hint" class="note"></p>
   </section>
-  <p class="note">A personal project, not an official deal.II site. <a href="https://github.com/simfeld/dealii-demo">Source code and credits</a> · <a href="THIRD-PARTY-LICENSES.txt">Licences</a></p>
+  <p class="note">A personal project, not an official deal.II site. <a href="https://github.com/simfeld/dealii-demo">Source</a> · <a href="THIRD-PARTY-LICENSES.txt">Licences</a></p>
 </div>
 <div class="plot">
   <button type="button" id="toggle" aria-controls="panel" aria-expanded="true" aria-label="Settings panel" title="Hide settings"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="2.75" width="14.5" height="12.5" rx="2"/><path d="M6.75 3v12"/></svg></button>

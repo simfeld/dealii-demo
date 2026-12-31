@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 // Copyright (C) 2010 - 2025 by the deal.II authors
 // Original authors: Andrea Bonito, Sebastian Pauletti
-// Modified in 2026 for deal.II in the browser
+// Modified in 2026 for dealii-demo
 //
 // The Laplace-Beltrami equation on a half sphere, adapted from
 // examples/step-38/step-38.cc of deal.II.
