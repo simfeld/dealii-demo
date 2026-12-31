@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "license": "LGPL-2.1-or-later",
+  "dependencies": { "@kitware/vtk.js": "38.3.8" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
