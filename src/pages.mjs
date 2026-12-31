@@ -15,7 +15,7 @@ const time = {name: 'time', label: 'Time shown', interval: 33};
 
 const pages = [
   {step: 3, title: 'Poisson equation', kind: 'height',
-    text: 'Solves −Δu = f on the square [−1, 1]², with u = g on the boundary. The solver is the deal.II C++ library compiled to WebAssembly, and it runs on your computer.',
+    text: 'Solves −Δu = f on the square [−1, 1]², with u = g on the boundary.',
     sliders: [['refinement', 'Mesh refinements', 0, 6, 1, 3], ['degree', 'Polynomial degree', 1, 3, 1, 1],
       ['rhs', 'Right-hand side f', -5, 5, .5, 1], ['boundary', 'Boundary value g', -1, 1, .1, 0]],
     stats: [CELLS, DOFS, CG]},
@@ -82,6 +82,7 @@ for (const p of pages) {
   <header>
     <p class="site"><a href="index.html">dealii-demo</a></p>
     <p class="note">FEM in your browser</p>
+    <p class="about">The <a href="https://dealii.org">deal.II</a> C++ library, compiled to WebAssembly, solves each example in your browser. Change a setting and it solves again.</p>
   </header>
   <nav aria-label="Examples">
 ${nav}
