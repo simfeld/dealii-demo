@@ -6,7 +6,7 @@ Contributions are welcome: bug reports, ideas, fixes, or another deal.II tutoria
   spend time on something that may not fit.
 - The [README](README.md#build-it) explains how to build the site and add a tutorial.
 - Please leave out the generated files in `site/`; I rebuild them when merging. Only
-  `worker.js`, `style.css` and `index.html` in that folder are written by hand.
+  `worker.js`, `style.css` and `social-preview.png` in that folder are not generated.
 - Contributions are published under the project's licence, LGPL-2.1-or-later.
 
 This is a side project. I may be slow to reply, and I may not accept every change,

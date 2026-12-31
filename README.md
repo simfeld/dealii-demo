@@ -1,5 +1,7 @@
 # dealii-demo
 
+[![The wave equation example: settings on the left, and on the right a wave crossing a square mesh, drawn in 3D](assets/wave-equation.png)](https://simfeld.github.io/dealii-demo/step-23.html)
+
 Seven small finite element programs that run in your browser: **https://simfeld.github.io/dealii-demo/**
 
 Change a parameter, and the [deal.II](https://dealii.org) C++ library, compiled to WebAssembly, solves the
@@ -54,9 +56,11 @@ You need Docker and the deal.II sources. The published files were built from dea
     ./build.sh           # the site; or one part: ./build.sh solver, ./build.sh web
 
 - `src/step*.cc`: one file per tutorial; `src/main.cc` and `src/common.h` connect them to JavaScript
-- `src/pages.mjs`: the texts and controls of every page; writes `site/step-*.html`
+- `src/pages.mjs`: the texts and controls of every page; writes `site/index.html` and `site/step-*.html`
 - `src/web/`: vtk.js viewer and page logic, bundled into `site/app.js`
-- `site/worker.js`, `site/style.css`, `site/index.html`: written by hand; the rest of `site/` is generated
+- `site/worker.js`, `site/style.css`: written by hand
+- `site/social-preview.png`: the picture shown with links to the site
+- everything else in `site/` is generated
 
 To add a tutorial: write `src/stepN.cc` with a class that returns one `Frame` at a time, declare its
 factory in `src/common.h`, add it to `src/main.cc` and `src/CMakeLists.txt`, and describe its page in

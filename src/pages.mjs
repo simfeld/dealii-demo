@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-// Writes site/step-*.html. Usage: node pages.mjs <site directory> <version>
+// Writes site/index.html and site/step-*.html. Usage: node pages.mjs <site directory> <version>
 //
 // kind:   'height'   flat picture that can be raised into a 3D surface
 //         'warp'     flat body that is drawn deformed
@@ -57,6 +57,21 @@ const pages = [
 ];
 
 const [, , site, version] = process.argv;
+const address = 'https://simfeld.github.io/dealii-demo/';
+
+// What chat programs and social networks show for a link. They need full addresses.
+const preview = (title, description, file) => `<meta name="description" content="${description}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dealii-demo">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${address}${file}">
+<meta property="og:image" content="${address}social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The wave equation example: a wave crossing a square mesh, drawn in 3D">
+<meta name="twitter:card" content="summary_large_image">`;
+
 const slider = ([id, label, min, max, step, value]) =>
   `    <label class="field"><span>${label} <output id="o-${id}"></output></span><input type="range" id="${id}" data-arg min="${min}" max="${max}" step="${step}" value="${value}"></label>\n`;
 const toggle = (id, label) =>
@@ -73,6 +88,7 @@ for (const p of pages) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.title} – dealii-demo</title>
+${preview(p.title, `${p.text.split('. ')[0].replace(/\.$/, '')}. Runs in your browser with deal.II and WebAssembly.`, `step-${p.step}.html`)}
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css?v=${version}">
 </head>
@@ -122,3 +138,17 @@ ${p.stats.map(([label, index, format]) => `    <dt>${label}</dt><dd data-stat="$
 </html>
 `);
 }
+
+// The start page only forwards to the first example, but links to it need a preview too.
+writeFileSync(`${site}/index.html`, `<!DOCTYPE html>
+<html lang="en">
+<!-- Written by src/pages.mjs: edit that file instead. -->
+<head>
+<meta charset="utf-8">
+<title>dealii-demo</title>
+${preview('dealii-demo: FEM in your browser', 'Seven finite element examples, solved in your browser by the deal.II C++ library and WebAssembly.', '')}
+<meta http-equiv="refresh" content="0; url=step-${pages[0].step}.html">
+</head>
+<body><a href="step-${pages[0].step}.html">${pages[0].title}</a></body>
+</html>
+`);
