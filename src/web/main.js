@@ -3,7 +3,7 @@
 // The page describes itself with data-* attributes; see pages.mjs.
 import {createViewer, isConstant, rampCss} from './viewer.js';
 
-// build.sh adds ?v=... to the script address, so that browsers never mix old
+// pages.mjs adds ?v=... to the script address, so that browsers never mix old
 // and new files. The worker passes it on to the solver.
 const version = new URL(document.currentScript.src).search;
 const $ = id => document.getElementById(id);

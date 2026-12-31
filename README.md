@@ -36,38 +36,32 @@ Thanks also to [femjs](https://github.com/brcolow/femjs) by brcolow, an earlier 
 showed how to get Kokkos to compile.
 
 These projects bring in others. The licences of everything inside the published files are in
-[`site/THIRD-PARTY-LICENSES.txt`](site/THIRD-PARTY-LICENSES.txt).
-
-## Run it locally
-
-The finished site is in `site/`, so nothing has to be built:
-
-    python3 -m http.server 8123 --bind 127.0.0.1 --directory site
-
-Then open http://127.0.0.1:8123/.
+[THIRD-PARTY-LICENSES.txt](https://simfeld.github.io/dealii-demo/THIRD-PARTY-LICENSES.txt).
 
 ## Build it
 
-You need Docker and the deal.II sources. The published files were built from deal.II commit
-[`2f7322baa3`](https://github.com/dealii/dealii/commit/2f7322baa3) (9.9.0-pre).
+You need Docker, and nothing else:
 
-    export DEALII_SRC=/path/to/dealii
-    ./build-dealii.sh    # the library: once, takes a long time
-    ./build.sh           # the site; or one part: ./build.sh solver, ./build.sh web
+    ./build.sh
+    python3 -m http.server 8123 --bind 127.0.0.1 --directory site
+
+Then open http://127.0.0.1:8123/. The first build downloads an image with the compiler and the deal.II library
+compiled to WebAssembly. If that fails, it compiles the library itself, which takes a while.
+`./build.sh web` skips the solver, for changes to the pages only.
 
 - `src/step*.cc`: one file per tutorial; `src/main.cc` and `src/common.h` connect them to JavaScript
-- `src/pages.mjs`: the texts and controls of every page; writes `site/index.html` and `site/step-*.html`
-- `src/web/`: vtk.js viewer and page logic, bundled into `site/app.js`
-- `site/worker.js`, `site/style.css`: written by hand
-- `site/social-preview.png`: the picture shown with links to the site
-- everything else in `site/` is generated
+- `src/test.mjs`: compares the results of every solver with known values
+- `src/pages.mjs`: the texts and controls of every page
+- `src/web/`: vtk.js viewer and page logic
+- `static/`: files that are copied to the site as they are
+- `docker/Dockerfile`: the image; the deal.II version is set here
+- `site/`: the finished site; generated, and not in the repository
 
 To add a tutorial: write `src/stepN.cc` with a class that returns one `Frame` at a time, declare its
-factory in `src/common.h`, add it to `src/main.cc` and `src/CMakeLists.txt`, and describe its page in
-`src/pages.mjs`.
+factory in `src/common.h`, add it to `src/main.cc` and `src/CMakeLists.txt`, describe its page in
+`src/pages.mjs`, and add its expected results to `src/test.mjs`.
 
-Every push to `main` publishes `site/` to GitHub Pages. The build itself does not run there, so `main`
-must contain the rebuilt files. In pull requests, leave them out: see [CONTRIBUTING.md](CONTRIBUTING.md).
+GitHub Actions builds and tests every push and pull request, and publishes `main` to GitHub Pages.
 
 ## Licence
 

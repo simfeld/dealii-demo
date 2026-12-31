@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-// Writes site/index.html and site/step-*.html. Usage: node pages.mjs <site directory> <version>
+// Writes site/index.html and site/step-*.html. Usage: node pages.mjs <site directory>
 //
 // kind:   'height'   flat picture that can be raised into a 3D surface
 //         'warp'     flat body that is drawn deformed
@@ -7,6 +7,7 @@
 // frames: what the frames of a problem are, and how long Play shows each (ms)
 // sliders: [id, label, min, max, step, value], in the order of the C++ arguments
 // stats:  [label, index in Frame::Stats, format]
+import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
 
 const CELLS = ['Cells', 0, 'count'], DOFS = ['Unknowns', 1, 'count'], CG = ['CG iterations', 2, 'count'];
@@ -56,7 +57,14 @@ const pages = [
     stats: [CELLS, DOFS, CG, ['Error (H¹ norm)', 5, 'short']]},
 ];
 
-const [, , site, version] = process.argv;
+const site = process.argv[2];
+
+// The pages carry a hash of the files they load, so that a browser cannot
+// combine a new page with old cached files.
+const hash = createHash('sha1');
+for (const f of ['app.js', 'style.css', 'worker.js', 'solver.js', 'solver.wasm']) hash.update(readFileSync(`${site}/${f}`));
+const version = hash.digest('hex').slice(0, 10);
+
 const address = 'https://simfeld.github.io/dealii-demo/';
 
 // What chat programs and social networks show for a link. They need full addresses.

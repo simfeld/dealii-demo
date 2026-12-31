@@ -5,9 +5,9 @@ import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 
 const lib = '/emsdk/upstream/emscripten/system/lib/', read = f => readFileSync(f, 'utf8').trim();
 const parts = [
-  ['deal.II (solver.wasm)', '/dealii/LICENSE.md'],
-  ['Boost (solver.wasm)', '/dealii/bundled/boost-1.84.0/LICENSE_1_0.txt'],
-  ['Kokkos (solver.wasm)', '/dealii/bundled/kokkos-4.5.01/LICENSE'],
+  ['deal.II (solver.wasm)', '/opt/dealii/LICENSE.md'],
+  ['Boost (solver.wasm)', '/opt/dealii/licenses/boost.txt'],
+  ['Kokkos (solver.wasm)', '/opt/dealii/licenses/kokkos.txt'],
   ['Emscripten (solver.js, solver.wasm)', '/emsdk/upstream/emscripten/LICENSE'],
   ['musl (solver.wasm)', lib + 'libc/musl/COPYRIGHT'],
   ...['libcxx', 'libcxxabi', 'libunwind', 'compiler-rt'].map(n => [`LLVM ${n} (solver.wasm)`, lib + n + '/LICENSE.TXT']),
